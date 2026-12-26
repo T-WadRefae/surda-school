@@ -1,0 +1,56 @@
+{
+  "level": 2,
+  "use": "office",
+  "core": "teacher name, today's weather on top (temperature + condition), the current or next period with the subject and the countdown to the bell, the rest of today's periods with their times (first period 08:00, 40 minutes each, 5 minutes between, a long recess 10:55 to 11:30 so the fifth starts 11:30), and settings for the name, the place and every one of those times",
+  "asked": "بدي الثيم يتغير حسب الطقس وحسب المادة. Change: بدي الخلفية تكون لوحة فنية جميلة حسب المادة",
+  "theme": null,
+  "manner": "لوحة فنية مرسومة: منظر بسيط مسطّح، سماؤه حسب الطقس وأرضه ورمزه حسب المادة",
+  "play": false,
+  "build": "weather",
+  "ideas": [
+    {
+      "name": "لوحة الحصة",
+      "body": "next layout; the whole widget is one painted landscape, edge to edge: a weather sky, hills in the subject's own colours, and the subject's symbol low in the scene, with the countdown ring standing on it",
+      "move": "ring",
+      "holds": "the ring is the time left of the running period, the hero is the countdown inside it, the sky is the weather, the hills and the symbol are the subject",
+      "own": true,
+      "ground": "#14243F ground / #0A1526 night, #0F1C31 scrim / #070F1C night, from the subject",
+      "rows": "the periods as plain rows over the painting, the running one bright, the finished ones dim",
+      "fit": 5,
+      "calm": false
+    },
+    {
+      "name": "نافذة الصف",
+      "body": "next layout; the painting seen through a classroom window, a frame of two bars, the value resting on the sill",
+      "move": "symbol",
+      "holds": "the pane holds the weather sky, the sill holds the countdown, the frame takes the subject's colour",
+      "own": true,
+      "ground": "#1A2436 ground / #0C1118 night, #232F45 frame, from the subject",
+      "rows": "rows under the sill, time then subject",
+      "fit": 3,
+      "calm": false
+    },
+    {
+      "name": "لوحة وإطار",
+      "body": "next layout; the painting as a band across the top third, the data below it on plain paper",
+      "move": "split",
+      "holds": "the band is the subject's scene with the weather in it, the number below is the countdown",
+      "own": true,
+      "ground": "#16243A ground / #0A1322 night, band from the subject",
+      "rows": "rows on the paper below the band",
+      "fit": 4,
+      "calm": false
+    },
+    {
+      "name": "لوحة هادئة",
+      "body": "next layout; a quiet two-tone painted wash of the subject's colours, no symbol, type alone on it",
+      "move": "digits",
+      "holds": "the wash is the subject, a small painted sun or cloud is the weather, the countdown is large type",
+      "own": true,
+      "ground": "#172033 ground / #0E1420 night, wash from the subject",
+      "rows": "plain rows, start time then subject",
+      "fit": 4,
+      "calm": true
+    }
+  ]
+}

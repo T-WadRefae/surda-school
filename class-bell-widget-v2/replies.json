@@ -1,0 +1,15 @@
+{
+  "https://api.open-meteo.com/v1/forecast*": {
+    "latitude": 31.9,
+    "longitude": 35.2,
+    "generationtime_ms": 0.0412,
+    "utc_offset_seconds": 7200,
+    "timezone": "Asia/Hebron",
+    "timezone_abbreviation": "EET",
+    "elevation": 847.0,
+    "current_units": { "time": "iso8601", "interval": "seconds", "temperature_2m": "°C", "weather_code": "wmo code", "is_day": "" },
+    "current": { "time": "2026-12-26T23:00", "interval": 900, "temperature_2m": 9.8, "weather_code": 3, "is_day": 0 },
+    "daily_units": { "time": "iso8601", "temperature_2m_max": "°C", "temperature_2m_min": "°C", "weather_code": "wmo code" },
+    "daily": { "time": ["2026-12-26"], "temperature_2m_max": [14.6], "temperature_2m_min": [7.1], "weather_code": [61] }
+  }
+}
