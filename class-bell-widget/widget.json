@@ -1,0 +1,38 @@
+{
+ "harness": "2.8",
+ "platform": "android",
+ "name": "جرس الحصة",
+ "prompt": "نعمل للمعلم جدول الحصص، جرس الحصة او تايمر، مدمج فيه طقس اليوم بالأعلى. بالاعدادات رح يعطيك اسمه و جدول حصصه والموقع عشان تسحب منه الطقس. بدي الثيم يتغير حسب الطقس وحسب المادة",
+ "look": {
+  "level": 2,
+  "style": "جرس الحصة",
+  "idea": "أي حصة الآن وكم بقي على الجرس",
+  "hero": "العد التنازلي داخل حلقة تفرغ مع انتهاء الحصة",
+  "palette": "الأرضية من حالة الطقس، واللون الفاعل من المادة",
+  "type": "default, الوقت بخط عريض",
+  "archetype": "ring"
+ },
+ "hosts": [
+  "api.open-meteo.com"
+ ],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "asked",
+   "words": "جرس الحصة او تايمر",
+   "every": "second"
+  },
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 10
+  },
+  {
+   "kind": "poll",
+   "origin": "inferred",
+   "minutes": 30
+  }
+ ],
+ "textSettings": true
+}

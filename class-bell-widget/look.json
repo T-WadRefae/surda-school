@@ -1,0 +1,56 @@
+{
+  "level": 2,
+  "use": "office",
+  "core": "teacher name, today's weather on top (temperature + condition), the current or next period with the subject and the countdown to the bell, the rest of today's periods with their times, and a timer control",
+  "asked": "بدي الثيم يتغير حسب الطقس وحسب المادة",
+  "theme": null,
+  "manner": null,
+  "play": false,
+  "build": "weather",
+  "ideas": [
+    {
+      "name": "شريط اليوم",
+      "body": "next layout; the school day drawn as one horizontal lane cut into period segments, now marked on it",
+      "move": "lane",
+      "holds": "each segment is a period, its width its length, its fill the subject colour, a marker shows where now stands, the weather sits as a small strip above",
+      "own": true,
+      "ground": "#1E6FD9 ground / #12305C night, #1B5CB4 box / #1B3759 night, #FFD36B accent",
+      "rows": "a thin lane over the hero; under it the next periods as time + subject, one line each",
+      "fit": 4,
+      "calm": false
+    },
+    {
+      "name": "جرس الحصة",
+      "body": "next layout; a ring around the countdown that empties as the period runs out, the subject named inside",
+      "move": "ring",
+      "holds": "the ring is the minutes left of the running period, the hero is the ticking countdown, its colour is the subject, the ground is the weather",
+      "own": true,
+      "ground": "#1E6FD9 ground / #12305C night, #1B5CB4 box / #1B3759 night, #FFD36B accent",
+      "rows": "time + subject on one line, the next one marked",
+      "fit": 5,
+      "calm": false
+    },
+    {
+      "name": "بلاط الحصص",
+      "body": "keys layout; today's periods as a grid of tiles, each tile the subject's short name in its own colour, the running one filled and larger",
+      "move": "tiles",
+      "holds": "a tile is a period, its colour the subject, the filled one is now, pale ones are done",
+      "own": true,
+      "ground": "#F4F6FB ground / #121419 night, #E9ECF2 box / #262A33 night, #1E6FD9 accent",
+      "rows": "a tile holds the subject short name over its start time",
+      "fit": 3,
+      "calm": false
+    },
+    {
+      "name": "لوح هادئ",
+      "body": "next layout; type alone in one quiet box: the weather line, the subject large, the time left under it, then the plain list of what follows",
+      "move": "digits",
+      "holds": "the hero is the countdown in large digits, a small line names the subject and the room, the following periods are plain rows",
+      "own": true,
+      "ground": "#172033 ground / #0E1420 night, #212C42 box / #1A2333 night, #7FB2FF accent",
+      "rows": "start time in monospace, then the subject, the next one in bold",
+      "fit": 4,
+      "calm": true
+    }
+  ]
+}
