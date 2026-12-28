@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة جدول الحصص</title>
+<meta name="claude:search" content="لوحة إعداد جدول حصص المعلم: يكتب المعلم اسمه ومدينته وأوقات الحصص ومواد كل يوم من الأحد إلى السبت، فتحسب اللوحة وقت كل حصة وتولّد سطراً واحداً جاهزاً للصق في ودجة جرس الحصة على هاتف أندرويد. A teacher timetable setup board in Arabic: fill the week once, get one line to paste into the class bell widget. It looks like a dark blue weekly grid with time column and a copy box.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#F2F6FF; --soft:#9FB3D4; --mute:#6D81A6;
+    --bg:#070C16; --panel:#0E1727; --panel2:#132033; --line:#1E2E47;
+    --gold:#F2C14E; --green:#5FD6A4; --violet:#B59BFF; --sky:#6FC3F7;
+    --r:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 500px at 85% -10%, #15284A 0%, rgba(21,40,74,0) 60%),
+      radial-gradient(700px 400px at 10% 0%, #122C3F 0%, rgba(18,44,63,0) 55%),
+      var(--bg);
+    color:var(--ink); font-family:Tajawal,system-ui,sans-serif; font-size:16px; line-height:1.6;
+    min-height:100vh; padding:28px 18px 64px;
+  }
+  .wrap{max-width:980px;margin:0 auto}
+  header{margin-bottom:26px}
+  h1{font-size:28px;font-weight:700;margin:0 0 6px;letter-spacing:0}
+  .lede{color:var(--soft);margin:0;font-size:15px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:18px}
+  .card > h2{font-size:17px;font-weight:700;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+  .card > h2 .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--panel2);color:var(--gold);font-size:13px;font-weight:700;flex:0 0 auto}
+  .hint{color:var(--mute);font-size:14px;margin:0 0 16px}
+  .grid{display:grid;gap:12px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media (max-width:640px){.g2,.g3{grid-template-columns:1fr}}
+  label{display:block;font-size:13px;color:var(--soft);margin-bottom:6px}
+  input,select{
+    width:100%;background:var(--panel2);color:var(--ink);border:1px solid var(--line);
+    border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;
+  }
+  input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+  input::placeholder{color:#55688C}
+  .tablewrap{overflow-x:auto;margin:0 -4px;padding:0 4px}
+  table{border-collapse:separate;border-spacing:6px 6px;min-width:620px;width:100%}
+  th{font-size:13px;color:var(--soft);font-weight:500;text-align:center;padding-bottom:2px;white-space:nowrap}
+  th.off{color:var(--mute)}
+  td.time{font-size:12px;color:var(--mute);white-space:nowrap;text-align:left;font-variant-numeric:tabular-nums;direction:ltr;padding-inline-end:4px}
+  td input{padding:8px 10px;font-size:14px;min-width:106px}
+  .recrow td{font-size:12px;color:var(--gold);text-align:center;padding:2px 0 6px}
+  .dayhead{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .copyday{background:none;border:none;color:var(--mute);font:inherit;font-size:11px;cursor:pointer;padding:0}
+  .copyday:hover{color:var(--gold)}
+  .daytabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .daytab{background:var(--panel2);border:1px solid var(--line);color:var(--soft);border-radius:99px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
+  .daytab[aria-pressed="true"]{background:var(--gold);color:#18140A;border-color:var(--gold);font-weight:700}
+  .daytab.dot{position:relative}
+  .daytab.dot::after{content:"";position:absolute;top:6px;inset-inline-start:7px;width:5px;height:5px;border-radius:50%;background:var(--green)}
+  .daytab[aria-pressed="true"].dot::after{background:#18140A}
+  .slot{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .slot .t{font-size:12px;color:var(--mute);min-width:96px;font-variant-numeric:tabular-nums;direction:ltr;text-align:start}
+  .slot input{flex:1;min-width:0}
+  .recnote{font-size:12px;color:var(--gold);margin:2px 0 10px;padding-inline-start:4px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .chip{background:var(--panel2);border:1px solid var(--line);color:var(--soft);border-radius:99px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+  .chip:hover{border-color:var(--gold);color:var(--ink)}
+  .out{background:#060A12;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px;line-height:1.8;
+    word-break:break-word;white-space:pre-wrap;color:#D7E3F7;max-height:220px;overflow:auto}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  button.main{background:var(--gold);color:#18140A;border:none;border-radius:99px;padding:11px 22px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+  button.main:hover{filter:brightness(1.07)}
+  button.ghost{background:transparent;color:var(--soft);border:1px solid var(--line);border-radius:99px;padding:10px 18px;font:inherit;font-size:14px;cursor:pointer}
+  button.ghost:hover{color:var(--ink);border-color:var(--soft)}
+  .ok{color:var(--green);font-size:14px}
+  .steps{list-style:none;margin:0;padding:0;counter-reset:s}
+  .steps li{position:relative;padding-inline-start:30px;margin-bottom:10px;color:var(--soft);font-size:14px}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:20px;height:20px;
+    border-radius:50%;background:var(--panel2);color:var(--sky);font-size:12px;display:grid;place-items:center}
+  .sum{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:4px}
+  @media (max-width:640px){.sum{grid-template-columns:1fr}}
+  .sum div{background:var(--panel2);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--soft)}
+  .sum b{color:var(--ink);font-weight:500}
+  footer{color:var(--mute);font-size:13px;text-align:center;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>لوحة جدول الحصص</h1>
+    <p class="lede">عبّئها مرة واحدة، وانسخ سطراً واحداً إلى ودجة جرس الحصة على هاتفك.</p>
+  </header>
+
+  <section class="card">
+    <h2><span class="n">١</span> المعلم والمكان</h2>
+    <p class="hint">الاسم والمدينة يُضبطان في إعدادات الودجة نفسها؛ تُعرض هنا لتنسخها بسهولة.</p>
+    <div class="grid g2">
+      <div><label for="teacher">اسم المعلم</label><input id="teacher" placeholder="أ. فلان الفلاني" autocomplete="off"></div>
+      <div><label for="city">المدينة (لطقس اليوم)</label><select id="city"></select></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">٢</span> الأوقات</h2>
+    <p class="hint">تُحسب أوقات كل حصة من هذه القيم، وتظهر بجانب الجدول في الأسفل.</p>
+    <div class="grid g3">
+      <div><label for="first">بداية الحصة الأولى</label><input id="first" type="time" value="08:00"></div>
+      <div><label for="len">مدة الحصة (دقيقة)</label><input id="len" type="number" min="10" max="90" step="5" value="40"></div>
+      <div><label for="gap">بين الحصص (دقيقة)</label><input id="gap" type="number" min="0" max="60" step="1" value="5"></div>
+      <div><label for="recAfter">الاستراحة الطويلة بعد حصة</label><select id="recAfter"></select></div>
+      <div><label for="recMin">مدة الاستراحة الطويلة (دقيقة)</label><input id="recMin" type="number" min="0" max="120" step="5" value="35"></div>
+      <div><label for="periods">عدد الحصص في اليوم</label><input id="periods" type="number" min="1" max="10" step="1" value="6"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">٣</span> مواد الأسبوع</h2>
+    <p class="hint">اكتب مادة كل حصة. اترك الخانة فارغة إن كانت حصة فراغ، واترك عمود يوم فارغاً إن كان عطلة.</p>
+    <div class="tablewrap" id="tablewrap"><table id="week"><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></div>
+    <div id="stack" hidden></div>
+    <p class="hint" style="margin:16px 0 0">اضغط خانة ثم اختر مادة من هذه الاختصارات:</p>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">٤</span> السطر الجاهز</h2>
+    <p class="hint">انسخه، ثم في الودجة اضغط القلم ✏️ (أو الحلقة في المقاسات الضيقة) والصقه واضغط إرسال.</p>
+    <div class="out" id="out" dir="auto"></div>
+    <div class="row">
+      <button class="main" id="copy">نسخ السطر</button>
+      <button class="ghost" id="clear">تفريغ الجدول</button>
+      <span class="ok" id="said"></span>
+    </div>
+    <div class="sum" id="sum"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">٥</span> خطوات الودجة</h2>
+    <ol class="steps">
+      <li>افتح ودجة «جرس الحصة» في تطبيق Claude على هاتف أندرويد، واضغط Add to home screen.</li>
+      <li>المس الودجة مع الاستمرار ← Settings، واضبط اسم المعلم والمدينة.</li>
+      <li>اضغط القلم ✏️ في الودجة، والصق السطر من هنا، ثم إرسال.</li>
+      <li>تظهر حصص اليوم بأوقاتها، واللون والخلفية يتغيّران حسب المادة والطقس.</li>
+    </ol>
+  </section>
+
+  <footer>أوقات الحصص تُحسب هنا وفي الودجة بالطريقة نفسها، فما تراه هو ما سيظهر على الشاشة.</footer>
+</div>
+
+<script type="module">
+const DAYS = [
+  { i: 0, name: "الأحد", work: true }, { i: 1, name: "الاثنين", work: true },
+  { i: 2, name: "الثلاثاء", work: true }, { i: 3, name: "الأربعاء", work: true },
+  { i: 4, name: "الخميس", work: true }, { i: 5, name: "الجمعة", work: false },
+  { i: 6, name: "السبت", work: false },
+];
+const CITIES = ["رام الله","نابلس","الخليل","القدس","بيت لحم","جنين","طولكرم","غزة","عمّان","القاهرة","دبي","الرياض"];
+const COMMON = ["رياضيات","لغة عربية","لغة إنجليزية","علوم","تربية إسلامية","تاريخ","جغرافيا","حاسوب","رياضة","فنون","فيزياء","كيمياء","أحياء","تكنولوجيا","وطنية"];
+const ORD = ["الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة","السابعة","الثامنة","التاسعة","العاشرة"];
+const AR = n => String(n).split("").map(c => "٠١٢٣٤٥٦٧٨٩"[+c]).join("");
+const MAXP = 10;
+const $ = id => document.getElementById(id);
+const el = (t, p = {}, ...kids) => { const n = Object.assign(document.createElement(t), p); kids.forEach(k => k != null && n.append(k)); return n; };
+
+let state = { teacher: "", city: CITIES[0], first: "08:00", len: 40, gap: 5, recAfter: 4, recMin: 35, periods: 6, week: {} };
+let lastFocus = null, activeDay = 0;
+
+// الأوقات: نفس حساب الودجة بالضبط
+function plan() {
+  const [h, m] = String(state.first).split(":").map(Number);
+  let t = (h || 0) * 60 + (m || 0);
+  const out = [];
+  for (let i = 0; i < state.periods; i++) {
+    const from = t, to = from + state.len;
+    t = to + (i + 1 === state.recAfter ? state.recMin : state.gap);
+    out.push({ i, from, to });
+  }
+  return out;
+}
+// 24 ساعة في اللوحة: لا يلتبس الصباح بالمساء ولا يختلط ترتيب الأرقام بالعربية
+const hhmm = v => String(Math.floor(v / 60) % 24).padStart(2, "0") + ":" + String(v % 60).padStart(2, "0");
+
+function line() {
+  const rec = state.recMin > 0 && state.recAfter > 0 ? " " + state.recAfter + "-" + state.recMin : "";
+  const parts = ["وقت " + state.first + " " + state.len + " " + state.gap + rec];
+  for (const d of DAYS) {
+    const subs = (state.week[d.i] ?? []).slice(0, state.periods).map(s => (s ?? "").trim());
+    while (subs.length && !subs[subs.length - 1]) subs.pop();
+    if (!subs.length) { if (!d.work) continue; parts.push(d.name); continue; }
+    parts.push(d.name + ": " + subs.map(s => s || "حر").join("، "));
+  }
+  return parts.join("؛ ");
+}
+
+function draw() {
+  const narrow = window.innerWidth < 760;
+  $("tablewrap").hidden = narrow; $("stack").hidden = !narrow;
+  if (narrow) return drawStack();
+  const p = plan();
+  const head = $("head"), body = $("body");
+  head.textContent = ""; body.textContent = "";
+  head.append(el("th", { textContent: "الوقت" }));
+  for (const d of DAYS) {
+    const h = el("th", { className: d.work ? "" : "off" });
+    h.append(el("div", { className: "dayhead" }, el("span", { textContent: d.name }),
+      el("button", { className: "copyday", type: "button", textContent: "نسخ اليوم",
+        onclick: () => copy(dayLine(d), "نُسخ " + d.name) })));
+    head.append(h);
+  }
+  for (let i = 0; i < state.periods; i++) {
+    const tr = el("tr");
+    tr.append(el("td", { className: "time", textContent: hhmm(p[i].from) + " – " + hhmm(p[i].to) }));
+    for (const d of DAYS) {
+      const id = "c" + d.i + "-" + i;
+      const input = el("input", { id, value: (state.week[d.i] ?? [])[i] ?? "", placeholder: "حصة " + AR(i + 1),
+        autocomplete: "off", title: d.name + " · الحصة " + (ORD[i] ?? i + 1) });
+      input.setAttribute("list", "subs");
+      input.setAttribute("aria-label", d.name + "، الحصة " + (ORD[i] ?? i + 1));
+      input.addEventListener("focus", () => { lastFocus = input; });
+      input.addEventListener("input", () => { setCell(d.i, i, input.value); out(); save(); });
+      tr.append(el("td", {}, input));
+    }
+    body.append(tr);
+    if (state.recMin > 0 && i + 1 === state.recAfter && i + 1 < state.periods) {
+      const r = el("tr", { className: "recrow" });
+      r.append(el("td", { colSpan: DAYS.length + 1, textContent: "استراحة " + state.recMin + " دقيقة · حتى " + hhmm(p[i].to + state.recMin) }));
+      body.append(r);
+    }
+  }
+  out();
+}
+// شاشة الهاتف: يوم واحد في كل مرة
+function drawStack() {
+  const p = plan(), box = $("stack");
+  box.textContent = "";
+  const tabs = el("div", { className: "daytabs" });
+  for (const d of DAYS) {
+    const filled = (state.week[d.i] ?? []).some(v => (v ?? "").trim());
+    const b = el("button", { type: "button", className: "daytab" + (filled ? " dot" : ""), textContent: d.name,
+      onclick: () => { activeDay = d.i; drawStack(); } });
+    b.setAttribute("aria-pressed", String(activeDay === d.i));
+    tabs.append(b);
+  }
+  box.append(tabs);
+  const d = DAYS.find(x => x.i === activeDay) ?? DAYS[0];
+  for (let i = 0; i < state.periods; i++) {
+    const id = "s" + d.i + "-" + i;
+    const input = el("input", { id, value: (state.week[d.i] ?? [])[i] ?? "", placeholder: "حصة " + AR(i + 1), autocomplete: "off" });
+    input.setAttribute("list", "subs");
+    input.setAttribute("aria-label", d.name + "، الحصة " + (ORD[i] ?? i + 1));
+    input.addEventListener("focus", () => { lastFocus = input; });
+    input.addEventListener("input", () => { setCell(d.i, i, input.value); out(); save(); });
+    box.append(el("div", { className: "slot" }, el("span", { className: "t", textContent: hhmm(p[i].from) + " – " + hhmm(p[i].to) }), input));
+    if (state.recMin > 0 && i + 1 === state.recAfter && i + 1 < state.periods)
+      box.append(el("div", { className: "recnote", textContent: "استراحة " + state.recMin + " دقيقة · حتى " + hhmm(p[i].to + state.recMin) }));
+  }
+  box.append(el("div", { className: "row" }, el("button", { className: "ghost", type: "button", textContent: "نسخ " + d.name + " وحده",
+    onclick: () => copy(dayLine(d), "نُسخ " + d.name) })));
+  out();
+}
+function setCell(d, i, v) { const a = state.week[d] ? state.week[d].slice() : []; while (a.length < i) a.push(""); a[i] = v; state.week[d] = a; }
+function dayLine(d) {
+  const subs = (state.week[d.i] ?? []).slice(0, state.periods).map(s => (s ?? "").trim());
+  while (subs.length && !subs[subs.length - 1]) subs.pop();
+  return subs.length ? d.name + ": " + subs.map(s => s || "حر").join("، ") : d.name;
+}
+function out() {
+  $("out").textContent = line();
+  const p = plan(), last = p[p.length - 1];
+  $("sum").textContent = "";
+  const items = [["اسم المعلم", state.teacher || "—"], ["المدينة", state.city],
+    ["بداية الدوام", hhmm(p[0].from)], ["نهاية الحصص", hhmm(last.to)],
+    ["مدة الحصة", state.len + " دقيقة"], ["بين الحصص", state.gap + " دقيقة"]];
+  for (const [k, v] of items) $("sum").append(el("div", {}, el("span", { textContent: k + ": " }), el("b", { textContent: v })));
+}
+async function copy(text, said) {
+  try { await navigator.clipboard.writeText(text); $("said").textContent = (said || "تم النسخ") + " ✓"; }
+  catch { $("said").textContent = "المتصفح منع النسخ — حدّد السطر وانسخه يدوياً"; }
+  setTimeout(() => { $("said").textContent = ""; }, 4000);
+}
+function save() { try { localStorage.setItem("class-bell-board", JSON.stringify(state)); } catch {} }
+function load() { try { const v = JSON.parse(localStorage.getItem("class-bell-board") || "null"); if (v && typeof v === "object") state = { ...state, ...v, week: v.week ?? {} }; } catch {} }
+
+function start(hot) {
+  if (hot && hot.state) { state = { ...state, ...hot.state, week: hot.state.week ?? {} }; activeDay = hot.activeDay ?? 0; } else load();
+  $("city").append(...CITIES.map(c => el("option", { value: c, textContent: c })));
+  $("recAfter").append(el("option", { value: "0", textContent: "بدون استراحة طويلة" }),
+    ...[...Array(MAXP).keys()].map(i => el("option", { value: String(i + 1), textContent: "بعد الحصة " + (ORD[i] ?? i + 1) })));
+  const list = el("datalist", { id: "subs" }); list.append(...COMMON.map(s => el("option", { value: s }))); document.body.append(list);
+  $("chips").append(...COMMON.map(s => el("button", { className: "chip", type: "button", textContent: s,
+    onclick: () => { if (!lastFocus) return; lastFocus.value = s; lastFocus.dispatchEvent(new Event("input")); lastFocus.focus(); } })));
+  const bind = (id, key, num) => { const n = $(id); n.value = state[key];
+    n.addEventListener("input", () => { state[key] = num ? Math.max(+n.min, Math.min(+n.max, +n.value || +n.min)) : n.value;
+      if (key === "periods" || key === "recAfter" || key === "recMin" || key === "len" || key === "gap" || key === "first") draw(); else out(); save(); }); };
+  bind("teacher", "teacher"); bind("city", "city"); bind("first", "first");
+  bind("len", "len", true); bind("gap", "gap", true); bind("recMin", "recMin", true);
+  bind("recAfter", "recAfter", true); bind("periods", "periods", true);
+  $("copy").onclick = () => copy(line());
+  $("clear").onclick = () => { state.week = {}; draw(); save(); $("said").textContent = "فُرّغ الجدول ✓"; setTimeout(() => { $("said").textContent = ""; }, 3000); };
+  draw();
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(draw, 150); });
+  window.claude?.hot?.snapshot?.(() => ({ state, activeDay }));
+}
+if (window.claude?.hot?.ready) window.claude.hot.ready(d => start(d)); else start(null);
+</script>
+</body>
+</html>
