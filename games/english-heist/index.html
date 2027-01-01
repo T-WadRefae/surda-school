@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The English Heist</title>
+  <meta name="description" content="A cinematic whole-class English game for grades 5–9." />
+  <meta name="theme-color" content="#040813" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23101b38'/><circle cx='16' cy='12' r='6' fill='%23f0bd4e'/><path d='M13 15h6l2 12H11z' fill='%23f0bd4e'/></svg>" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/screens.css" />
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div id="shaker"><main id="screen"></main></div>
+
+  <div id="wash" aria-hidden="true"></div>
+  <div id="doors">
+    <div class="blast blast-a"></div>
+    <div class="blast blast-b"></div>
+    <div class="doors-lock"></div>
+    <div class="doors-plate"></div>
+  </div>
+  <div id="toasts" role="status" aria-live="polite"></div>
+  <dialog id="modal"></dialog>
+  <canvas id="sparks" aria-hidden="true"></canvas>
+  <div id="sheet" aria-hidden="true"></div>
+
+  <noscript><p style="position:fixed;inset:0;display:grid;place-items:center;font-size:2rem">This game needs JavaScript. · تحتاج هذه اللعبة إلى JavaScript.</p></noscript>
+
+  <script src="js/core.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/schema.js"></script>
+  <script src="data/lessons.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/vault.js"></script>
+  <script src="js/challenges.js"></script>
+  <script src="js/play.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/screens.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
